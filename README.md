@@ -9,6 +9,8 @@ Two Claude Code skills for monochrome, editorial, photography-led websites: Geis
 
 Both work in code and in Figma.
 
+Isometric illustrations are composed for each section from its own copy. `iso.py` provides the vocabulary (boxes, drums, sheets, cell grids, ghosts, arrows, ground notes), and `lint.py` rejects shipped examples and duplicate drawings.
+
 ## Install
 
 **As a Claude Code plugin (recommended).** Run these as two separate commands:
@@ -61,7 +63,7 @@ skills/
 | Reference | Covers |
 |---|---|
 | `motion.md` | Easing and duration tokens, every animation, HTML API, Astro/React/GSAP/Tailwind recipes, performance budget |
-| `illustrations.md` | Isometric hairline illustration rules, generator spec, compositions |
+| `illustrations.md` | Isometric hairline illustration rules, composing from a section, shape vocabulary, generator spec, recipes |
 | `foundations.md` | Color, type, spacing, radius, grid, effects, motion, icons, contrast |
 | `components.md` | Buttons, nav, cards, statement, FAQ, forms, states, layout variety, page blocks |
 | `layouts.md` | Layout signature, variation rules, 8 hero variants, section patterns by job, recipes, example compositions |

@@ -40,4 +40,7 @@ These patterns make a site look template-made or AI-generated. On a redesign, li
 | Fake logo walls and invented testimonials | Real proof from the user, or a marked `{{placeholder}}` |
 | Fade-in on every element, bouncy springs, or slide-ins from the side | One reveal per block (rise 32px with expo-out), staggered in reading order (see `motion.md`) |
 | Scroll-jacking, section snapping, custom cursors, magnetic buttons | Native scroll smoothed by Lenis; standard cursor |
-| Clip-art or 3D-render illustrations, colorful isometric scenes | Isometric hairline drawings from `scripts/iso.py`: white blocks, hairlines, vertex dots, one signal dot |
+| Clip-art or 3D-render illustrations, colorful isometric scenes | Isometric line drawings from `scripts/iso.py`: rounded outline-only slabs, dotted plates and connectors, one signal dot |
+| The same isometric drawing on every site: an `iso.py` example or the template's modules relabeled | Compose each illustration from its section's brief, nouns, and verbs (`illustrations.md`, "Compose from the section"); lint fails `data-iso-preset` and duplicate `data-iso-sig` |
+| Every illustration is a row or grid of identical boxes | Choose shapes by what things are: drums for storage, sheets for documents, `cells` for capacity, `rows` for lists, ghosts for what's planned |
+| Arrowheads that vanish behind the block they point at | Flows run front to back; `iso.py --check` flags hidden heads |

@@ -92,7 +92,7 @@ One per page. It's the editorial signature: a single large statement of the bran
 ```
 
 ## Illustration split
-A 5/7 split: on the left, an eyebrow, an H3 (`data-reveal="text"`), Body Medium muted (max 460), and a numbered step list (Label Large mono numbers, hairline dividers, `data-stagger`). On the right, a `figure.illo` on a `--bg-base` panel (radius 10) holding an inline isometric SVG from `scripts/iso.py` with `data-reveal="iso"`. Match the step numbers to the labels in the drawing. It stacks to one column at ≤1024. Rules and recipes are in `illustrations.md`.
+A 5/7 split: on the left, an eyebrow, an H3 (`data-reveal="text"`), Body Medium muted (max 460), and a numbered step list (Label Large mono numbers, hairline dividers, `data-stagger`). On the right, a `figure.illo` on a `--bg-base` panel (radius 10) holding an inline isometric SVG from `scripts/iso.py` with `data-reveal="iso"`. Match the step numbers to the labels in the drawing. It stacks to one column at ≤1024. The drawing is composed for this section from its brief (`illustrations.md`, "Compose from the section"); the template slot is empty on purpose. Rules and recipes are in `illustrations.md`.
 
 ## FAQ
 5/7 split: eyebrow + H3 on the left; on the right, a list of `<details>` items divided by `--border-subtle` hairlines (full width, never borders on a single side of a card). Each question is an H6 `summary` with a 14px "+" icon that rotates 45° when open; each answer is Body Medium muted, max-width 640. Use 6–10 real objections. Add `FAQPage` JSON-LD when the page is indexed.

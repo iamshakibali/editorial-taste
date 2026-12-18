@@ -501,6 +501,12 @@ p, li, dd { text-wrap: pretty; }
 .card-news__head .eyebrow { color: var(--neutral-900); }
 .card-news__foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-10); }
 
+/* Isometric line drawings take their paper and ink from the surface they sit on */
+.iso { --iso-paper: var(--neutral-white); --iso-ink: var(--neutral-500); --iso-ink-faint: var(--neutral-400); --iso-ink-strong: var(--tone-strong); }
+.illo .iso { --iso-paper: var(--bg-base); }
+.on-dark .iso { --iso-paper: var(--dark-100); --iso-ink: var(--light-64); --iso-ink-faint: var(--light-32); --iso-ink-strong: var(--light-100); }
+.on-dark .iso-grid line { stroke: var(--light-16); }
+
 /* ---------- 11. CTA band (centered hero) ---------- */
 .cta {
   position: relative; isolation: isolate; overflow: hidden;

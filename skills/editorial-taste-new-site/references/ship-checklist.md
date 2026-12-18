@@ -10,6 +10,7 @@ Run this before reporting work as done. Fix failures, or list them explicitly in
 - [ ] Only one radius per card row
 - [ ] Transitions use `var(--ease)` and animate only `transform`, `opacity`, `color`, and `background-color`
 - [ ] `--signal` appears only as the single dot in an isometric illustration
+- [ ] Each illustration was composed for its section (brief, objects, and labels from that section's copy), passes `iso.py --check`, and was looked at in a screenshot; no `data-iso-preset`, no duplicate drawings
 
 ## Motion
 - [ ] `html.js` class set in `<head>`; nothing is hidden with JS disabled

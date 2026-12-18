@@ -1,6 +1,6 @@
 ---
 name: editorial-taste-new-site
-description: Editorial Taste — create a brand-new website or landing page from scratch in a monochrome, editorial, photography-led style (Geist + Geist Mono, #151515 / #EDEDED alpha ramps, 5px spacing rhythm, glass blur instead of shadows, full-bleed photos with vignettes, a word-by-word statement section). Asks which stack to use (Astro, Next.js/React, plain HTML, Vue, Svelte), then covers intake, page structure, editorial copy, a fresh layout composed per site from 8 hero variants and section patterns (never a copy of the starter template), buttery motion (Lenis smooth scroll, masked text reveals, image unmasks, count-up, parallax), isometric hairline illustrations, states, and a ship checklist. Use when the user asks to build, create, scaffold, or design a new site, landing page, homepage, or marketing page with Editorial Taste, an editorial / minimal / monochrome / premium look, or "in our style", in code or in Figma. Not for restyling an existing site; use editorial-taste-redesign for that.
+description: Editorial Taste — create a brand-new website or landing page from scratch in a monochrome, editorial, photography-led style (Geist + Geist Mono, #151515 / #EDEDED alpha ramps, 5px spacing rhythm, glass blur instead of shadows, full-bleed photos with vignettes, a word-by-word statement). Asks which stack to use (Astro, Next.js/React, plain HTML, Vue, Svelte), then covers intake, page structure, editorial copy, a fresh layout composed per site from 8 hero variants and section patterns, buttery motion (Lenis, masked reveals, count-up, parallax), isometric hairline illustrations composed for each section, states, and a ship checklist. Use when the user asks to build, create, scaffold, or design a new site, landing page, homepage, or marketing page with Editorial Taste, an editorial / minimal / monochrome / premium look, or "in our style", in code or in Figma. Not for restyling an existing site; use editorial-taste-redesign for that.
 ---
 
 # Editorial Taste: New site
@@ -21,6 +21,8 @@ Work through **Part A (what the page says)** before **Part B (how it looks)**.
 8. **One statement per page, never directly under the hero.** At least one section sits between them.
 9. **Every site gets its own layout.** Choose the hero, signature moves, surface rhythm, and section patterns per site (`references/layouts.md`). Shipping the template's composition with new copy is a failure, not a starting point. Layouts vary, the rules above never do (`references/layouts.md` §2).
 10. **Never invent facts** for a real business. Missing prices, stats, testimonials, and logos stay as marked `{{placeholders}}`.
+11. **Illustrations are drawn for their section.** Every isometric illustration is composed from that section's copy (`references/illustrations.md`, "Compose from the section"). Never ship an `iso.py` example, relabel one, reuse the template's drawing, or put the same drawing in two sections.
+
 
 ---
 
@@ -69,8 +71,9 @@ Before writing code, post a short plan (don't wait for approval unless the user 
 4. Hero copy: headline, paragraph, CTAs, and a proof line or stats
 5. Statement line (2–4 lines)
 6. FAQ: 6–10 real questions
-7. Assumptions and missing assets (become `{{placeholders}}`)
-8. SEO: index or noindex, plus title and meta description
+7. **Illustrations**: for each one, its section, the one-sentence brief, the objects and relationships, and the composition recipe (each one different). If the page has none, say why
+8. Assumptions and missing assets (become `{{placeholders}}`)
+9. SEO: index or noindex, plus title and meta description
 
 ## A4. Copy
 Follow `references/copy.md`: declarative headlines ending in a period, sentence case, numbered mono eyebrows, CTAs built from a verb and an object, concrete numbers, no filler words, and calm, specific system messages.
@@ -122,19 +125,24 @@ Build in the order of your planned outline, hero first, then 404. For each secti
 Keep the template's motion system (`references/motion.md`): Lenis smooth scroll, the hero intro sequence, `.reveal` plus `data-stagger` on every content block, `data-reveal="text"` on section titles, `data-reveal="image"` on standalone images, `data-count` on numeric stats, and `data-words` on the statement. Use the motion tokens (`--ease-out`, 200/450/800/1200ms) for anything new. Animate only transforms, opacity, and clip-path. Never add bounce, scroll-jacking, custom cursors, or more than one hero sequence.
 
 ## B6. Illustrations
-For the 1–3 ideas that photos can't show (a system, platform layers, a process, modules), generate an isometric hairline illustration and place it in an Illustration split section (`references/illustrations.md`):
+For each illustration planned in A3, compose a new drawing from that section's content. The template's illustration slot is empty on purpose, and the examples in `iso.py` are vocabulary only.
+1. Write the brief: one sentence from the section's copy that the drawing must make obvious.
+2. Map nouns to solids and verbs to connectors, stacks, or containment, using the vocabulary table in `references/illustrations.md`. The section's subject is the one active object with the signal; planned or optional items are `ghost`.
+3. Copy labels from the section's steps or names, numbered to match the list beside it.
+4. Write the spec from scratch (`iso-<what-it-shows>.json`), with flows running front to back so arrowheads stay visible. Use `--example <name>` only to look up syntax.
+5. Check, render, and look:
 ```bash
-python3 <skill-dir>/scripts/iso.py --list
-python3 <skill-dir>/scripts/iso.py --preset stack --spec > iso-platform.json   # edit labels and blocks
-python3 <skill-dir>/scripts/iso.py iso-platform.json > iso-platform.svg
+python3 <skill-dir>/scripts/iso.py --check iso-payouts.json      # fix every warning
+python3 <skill-dir>/scripts/iso.py iso-payouts.json > iso-payouts.svg
 ```
-Inline the SVG inside `<figure class="illo" data-reveal="iso">` so it builds in on scroll. Use labels that match the section's numbered steps, one active block, and at most one `--signal` dot.
+6. Inline the SVG inside `<figure class="illo" data-reveal="iso">` and screenshot the section. Fix crowding, overlaps, labels that don't fit, and anything that doesn't say the brief, then render again.
+7. A second illustration on the page uses a different recipe, a different object count, and different shapes.
 
 ## B7. States and details
 Every interactive element has hover, pressed, focus-visible, and disabled states. Forms validate inline. Data areas get loading, empty, and error states. Mark the current nav item with `aria-current="page"`. No dead `href="#"` links. Specs are in `references/components.md` under States and Forms.
 
 ## B8. Verify
-1. `python3 <skill-dir>/scripts/lint.py <project-dir>`: fix every ERROR and review the WARNs.
+1. `python3 <skill-dir>/scripts/lint.py <project-dir>`: fix every ERROR and review the WARNs. It fails a page with a rendered `iso.py` example or the same illustration twice.
 2. `python3 <skill-dir>/scripts/lint.py --strict index.html`: catches leftover `{{placeholders}}`.
    Check that every `<img>` loads, that Unsplash photos use the returned `images.unsplash.com` URLs, that `credits.html` is linked from the footer, and that `review/` is gone.
 3. Compare the section sequence and hero against the template and any other site in the repo. If they match, recompose before polishing.
@@ -175,8 +183,8 @@ Summarize the page type, the sections built, the assumptions made, any remaining
 - `templates/`: `index.html`, `styles.css`, `motion.js`, `404.html`, `favicon.svg` (system reference, not a layout)
 - `references/layouts.md`: layout signature, variation rules, 8 hero variants, section patterns by job, recipes, example compositions
 - `references/motion.md`: motion principles, tokens, every animation, HTML API, framework recipes
-- `references/illustrations.md`: isometric hairline illustration rules, generator spec, compositions
-- `scripts/iso.py`: isometric illustration generator (presets: modules, stack, flow, single)
+- `references/illustrations.md`: isometric hairline illustration rules, composing from a section, vocabulary, generator spec, recipes
+- `scripts/iso.py`: isometric illustration generator (boxes, drums, ghosts, cells/rows/inset tops, arrows, ground notes; `--check` validates a spec; examples are vocabulary, never shipped)
 - `scripts/images.py`: pulls photos from Unsplash per image slot, writes URLs and credits
 - `references/foundations.md`: color, type, spacing, radius, grid, effects, motion, icons, contrast
 - `references/components.md`: anatomy of every component and block, forms, states, layout variety

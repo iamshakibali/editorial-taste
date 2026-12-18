@@ -70,8 +70,9 @@ Pick the pattern that fits the content. The **(T)** mark means the template show
 
 **Offer (products, services)**
 - Product cards 3-up (T).
+- Offer cards 3-up (`.card-offer`): the key figure in `.h1` leads each card, terms pinned to the bottom, one featured card on `--dark-100`. The default for funds, strategies, plans, or anything compared by a number; prefer it to index rows whenever each item has a figure.
 - Feature + list: one large card spanning 7 cols beside 5 cols of two stacked cards.
-- Index rows: numbered rows (mono number · H3 name · body muted · arrow), full width, hairline dividers, row hover moves to `--bg-lift`.
+- Index rows: numbered rows (mono number · H3 name · body muted · arrow), full width, hairline dividers, row hover moves to `--bg-lift`. Only for lists of names with a link each; when items carry figures (returns, prices, terms), use offer cards instead, because rows bury the numbers in small text.
 - 2×2 tiles on white with an isometric drawing or photo each, radius 10.
 - Pricing: 2 or 3 plan columns separated by hairlines (not boxed cards), plan name in mono, price in `.h1`, list of inclusions, one Primary button per column, the recommended plan on `--bg-lift`.
 
@@ -82,8 +83,9 @@ Pick the pattern that fits the content. The **(T)** mark means the template show
 - Alternating: image 7 cols and text 5, then reversed, three times at most.
 
 **Approach (how it works)**
+- **Step strip (T, default):** 3 steps in a row, each a recognisable isometric drawing over a hairline, a mono number, and an H5 of 2–6 words. No panels, no paragraphs.
 - Split cards 2-up (T).
-- Illustration split 5/7 with steps (T).
+- Illustration split 5/7 with steps: one larger drawing on a panel beside numbered steps. Use it for a system or structure, not for steps that each deserve their own picture.
 - Sticky split: title, paragraph, and CTA in 4 cols `position: sticky; top: 96px`; steps or features scroll in 8 cols, each separated by a hairline, each step's mono number in a fixed column.
 - Timeline: horizontal row of 4–5 steps on a single hairline, mono numbers on the line, H5 + body below.
 

@@ -8,9 +8,10 @@ Photography carries the brand. **Isometric hairline illustrations** explain what
 
 ## When to use one
 - **Do:** a "How it works", platform, architecture, or modules section; steps of a process; a product that is software or invisible infrastructure; an empty state; a feature with no honest photo; a pricing tier or plan comparison that's about capacity; an FAQ answer or a feature row that explains a mechanism.
-- **Plan them in A3.** For each section of the outline, ask: "Is this explaining how something works or how parts relate?" If yes and there's no honest photo, it gets an illustration. Most product, software, service, finance, energy, and logistics sites have at least one such section. Only a purely photographic brand (a restaurant, a hotel, a fashion label) may have none, and the plan says so.
-- **Use 1–3 per page**, each in its own section, alternating with photo sections. A row of cards with one small drawing per card counts as one of the three.
-- **Card drawings** (a small drawing inside each card of a row): 2–4 solids, `"aspect": 1.7`, `"padding": 20`, at most one note, no LEDs. Each card's drawing shows that card's own thing (solar rows + a battery; buildings by a rail line; a loan agreement against a borrower), so the row reads as three different ideas. The signal goes on one card's drawing at most.
+- **On by default.** Every page gets illustrations unless the user asks for photo-only: the "How it works" step strip (one drawing per step), offer or plan cards (one drawing each), and an illustration split for any system or structure. `lint.py` warns when a page has none.
+- **Plan them in A3.** For each section of the outline, ask: "Is this explaining how something works, how parts relate, or what an offer is?" If yes and there's no honest photo, it gets an illustration.
+- **Use 1–3 per page**, each in its own section, alternating with photo sections. A row of offer cards with one small drawing per card counts as one of the three.
+- **Card drawings** (`.card-offer__media`): 2–4 solids, `"aspect": 1.7`, `"padding": 20`, at most one note, no LEDs. Each card's drawing shows that card's own thing (solar rows + a battery; buildings by a rail line; a loan agreement against a borrower), so the row reads as three different ideas. The signal goes only on the featured card's drawing.
 - **Don't** use one in the hero when a real photo exists, as decoration beside body text, or to replace photography of real places, products, and people.
 
 ## Compose from the section (required for every illustration)
@@ -67,7 +68,7 @@ The style is **outline-only line art**: thin grey hairlines, rounded slabs, dott
 | Connectors | Dotted hairlines on the ground or between stacked layers; `arrow` adds an open chevron head. `"dashed": false` gives a solid line |
 | Grid | None by default. `"grid": true` adds the faded ground grid when the drawing needs a floor |
 | **Signal** | The **only** colour in the system: one `--signal` #FF4D2E dot on the active object, with a dashed ring and a slow pulse. At most one per illustration, and never used outside illustrations |
-| Frame | Sits on a `--bg-base` panel, radius 10, full width of its column, aspect about 4:3 to 3:2, or directly on the page with no panel (step strips, cards). The template sets `--iso-paper` and the ink colours per surface: white, `--bg-base` in `.illo` panels, dark in `.on-dark` surfaces |
+| Frame | Sits on a `--bg-base` panel, radius 10, full width of its column, aspect about 4:3 to 3:2, or directly on the page with no panel (step strips, cards). The template sets `--iso-paper` and the ink colours per surface: white, `--bg-base` in `.illo` and offer cards, dark in `.on-dark` and the featured offer card |
 | Older look | `"style": "faces"` restores shaded faces (white top, grey sides), vertex dots, and the ground grid. Don't mix the two looks on one page |
 
 ### Flow direction

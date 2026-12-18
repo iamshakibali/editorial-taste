@@ -245,22 +245,35 @@
       </div>
     </section>
 
-    <!-- ===== How it works (isometric hairline illustration, generated with scripts/iso.py) ===== -->
+    <!-- ===== How it works (step strip: one isometric drawing per step, generated with scripts/iso.py) ===== -->
     <section class="section" id="how" aria-labelledby="how-title">
-      <div class="container illo-split">
-        <div class="illo-split__text reveal">
-          <span class="eyebrow intro__eyebrow">04 — How it works</span>
-          <h2 class="h3" id="how-title" data-reveal="text">{{How it works, in one line.}}</h2>
-          <p class="body-md muted">{{Two sentences on the system or process the illustration shows.}}</p>
-          <ol class="steps" data-stagger="80">
-            <li class="reveal"><span class="label-lg">01</span><span class="body-md">{{First step, one line.}}</span></li>
-            <li class="reveal"><span class="label-lg">02</span><span class="body-md">{{Second step, one line.}}</span></li>
-            <li class="reveal"><span class="label-lg">03</span><span class="body-md">{{Third step, one line.}}</span></li>
-          </ol>
+      <div class="container">
+        <div class="intro intro--simple reveal">
+          <div>
+            <span class="eyebrow intro__eyebrow">04 — How it works</span>
+            <h2 class="h3" id="how-title" data-reveal="text">{{What the steps add up to, 1–4 words.}}</h2>
+          </div>
         </div>
-        <figure class="illo" data-reveal="iso">
-          {{ISO: compose this section's own drawing from its copy and steps (references/illustrations.md, "Compose from the section"), render it with scripts/iso.py, and paste the generated SVG here. Never reuse an example or another section's drawing.}}
-        </figure>
+        <ol class="process" data-stagger="120">
+          <li class="process__step reveal">
+            <figure class="process__media" data-reveal="iso">
+              {{ISO: compose this step's own drawing of a recognisable object (references/illustrations.md, "Compose from the section"), render it with scripts/iso.py, and paste the generated SVG here}}
+            </figure>
+            <div class="process__label"><span class="label-lg">01</span><h3 class="h5">{{Step 1, 2–6 words}}</h3></div>
+          </li>
+          <li class="process__step reveal">
+            <figure class="process__media" data-reveal="iso">
+              {{ISO: compose this step's own drawing of a recognisable object (references/illustrations.md, "Compose from the section"), render it with scripts/iso.py, and paste the generated SVG here}}
+            </figure>
+            <div class="process__label"><span class="label-lg">02</span><h3 class="h5">{{Step 2, 2–6 words}}</h3></div>
+          </li>
+          <li class="process__step reveal">
+            <figure class="process__media" data-reveal="iso">
+              {{ISO: compose this step's own drawing of a recognisable object (references/illustrations.md, "Compose from the section"), render it with scripts/iso.py, and paste the generated SVG here}}
+            </figure>
+            <div class="process__label"><span class="label-lg">03</span><h3 class="h5">{{Step 3, 2–6 words}}</h3></div>
+          </li>
+        </ol>
       </div>
     </section>
 

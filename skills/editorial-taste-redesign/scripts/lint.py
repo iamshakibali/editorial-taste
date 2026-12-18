@@ -181,6 +181,9 @@ def lint(path, strict):
                             add("WARN", f"{label} {px}px is off the 5px scale")
     if is_markup and not is_404:
         issues += structure(text)
+        if re.search(r"<main\b", text) and not ISO_SVG.search(text) and "{{ISO" not in text:
+            issues.append(("WARN", 1, "no isometric illustration on this page. They are on by default: "
+                           "a step strip for How it works, one drawing per offer card (illustrations.md)"))
     return issues
 
 

@@ -57,6 +57,7 @@ Column, gap 15. Default = H5 only; Expanded = H5 plus Body Medium in muted.
 | **Case** `.card-case` | 734 → 480 (mobile 340) | neutral-200, **r20**, pad 40 → 24 | Column with space-between: circle button top-right; title group (kicker, H5, expandable body) at the bottom. Optional photo + bottom vignette + white text |
 | **News** `.card-news` | 480 → 320 (220) | white (neutral-200 in grids), r10, pad 25 → 20 | Top: Label Large eyebrow + H4 (gap 15). Bottom row: date (Body Medium) ↔ read time (Body Small, muted) |
 | **Split** `.card-split` | 657 tall | none | Image (r10, ratio ≈16:9.25), gap 35 → 20, H4 + Body Medium muted (gap 15) |
+| **Offer** `.card-offer` | 520 → 520 (auto) | `--bg-base` on a white page, r10, pad 25; one `--featured` card on `--dark-100` | Top: eyebrow (`01 — Category`) ↔ status tag chip. Optional `.card-offer__media`: a small isometric drawing of that offer, bleeding to the card edges (17:10). Key figure in **H1** (return, price, capacity) over a Body Small muted caption. H4 name, with an optional one-line Body Medium muted description (gap 10; leave it out when the name and figure say enough). Pinned to the bottom: a hairline and a two-column terms row (Label Large mono `dt` over Body Medium `dd`) |
 | **Product** `.card-product` | 772 → 520 (420) | full-bleed image + bottom vignette, r10, pad 24 | Content pinned to the bottom: tag chip → H4 → Body Medium → light pill "Explore" CTA |
 
 Tag chip: Label Large mono, uppercase, `tone-faint` (or light-16 on a photo) + blur 15, pill radius, with a 3px `neutral-400` dot separator (`<i></i>` in the template).
@@ -75,6 +76,30 @@ Tag chip: Label Large mono, uppercase, `tone-faint` (or light-16 on a photo) + b
 </article>
 ```
 
+**Offer card** is for anything chosen by a number: funds, strategies, plans, tiers, service packages. 3-up in `.grid--3` (2 + 1 at ≤1024, stacked on mobile). Exactly one card may be `.card-offer--featured` (the open fund, the recommended plan); the others stay on `--bg-base`. Keep the figure format identical across the row (`8–10%`, `9–12%`, `10–13%`), keep two terms per card with the same labels in the same order, and put any action in the terms row or below the grid, never a button per card unless each card links somewhere different. With drawings, either every card in the row has one or none does: each is composed for its own offer (what it owns or does), only the featured card's drawing gets the active object and signal, and the others use none. The featured card's dark surface restyles the drawing automatically (quieter grid, light notes).
+
+```html
+<article class="card-offer card-offer--featured">
+  <div class="card-offer__top">
+    <span class="eyebrow">02 — Housing</span>
+    <span class="tag card-offer__tag">Fund IV · Open</span>
+  </div>
+  <figure class="card-offer__media" data-reveal="iso"><!-- inline <svg class="iso"> drawn for this offer --></figure>
+  <div class="card-offer__figure">
+    <span class="h1">9–12%</span>
+    <span class="body-sm">Target net return a year</span>
+  </div>
+  <div class="card-offer__body">
+    <h3 class="h4">Residential real estate</h3>
+    <p class="body-md">One sentence on what it is and why it earns.</p>
+  </div>
+  <dl class="card-offer__terms">
+    <div><dt class="label-lg">Hold</dt><dd class="body-md">7 years</dd></div>
+    <div><dt class="label-lg">Payouts</dt><dd class="body-md">Quarterly</dd></div>
+  </dl>
+</article>
+```
+
 ## Highlight numbers
 Full-width row, block padding 56 (mobile 40), equal grid columns, items centered. Each item: an **H1** value (`98%`, `12Y`, `40+`) over a **Body Large** muted caption, gap 10. Use `font-variant-numeric: tabular-nums`. 3–4 items.
 
@@ -89,6 +114,19 @@ One per page. It's the editorial signature: a single large statement of the bran
 <section class="statement" aria-label="Brand in one statement">
   <div class="container"><p class="h0 statement__text" data-words>We build the quiet infrastructure that keeps a city running.</p></div>
 </section>
+```
+
+## Step strip
+The default "How it works". `ol.process` with 3 `li.process__step`, each a `figure.process__media` (3:2, no panel, `data-reveal="iso"`) holding one isometric drawing, then `.process__label`: a hairline, a Label Large mono number, and an H5 of 2–6 words. The steps stack at ≤1024. Each drawing is a recognisable object for that step (a signed contract → buildings on a site → coin stacks), composed per `illustrations.md`; the signal goes on the last step only.
+
+```html
+<ol class="process" data-stagger="120">
+  <li class="process__step reveal">
+    <figure class="process__media" data-reveal="iso"><!-- generated <svg class="iso"> --></figure>
+    <div class="process__label"><span class="label-lg">01</span><h3 class="h5">Commit once</h3></div>
+  </li>
+  …
+</ol>
 ```
 
 ## Illustration split

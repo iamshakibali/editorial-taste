@@ -71,7 +71,7 @@ Before writing code, post a short plan (don't wait for approval unless the user 
 4. Hero copy: headline, paragraph, CTAs, and a proof line or stats
 5. Statement line (2–4 lines)
 6. FAQ: 6–10 real questions
-7. **Illustrations**: for each one, its section, the one-sentence brief, the objects and relationships, and the composition recipe (each one different). If the page has none, say why
+7. **Illustrations (on by default)**: every page gets them. The "How it works" section is a step strip with one drawing per step, and offer or plan cards get one drawing each; add an illustration split for a system or structure if the page has one. For each drawing: its section, the one-sentence brief, the recognisable objects, and the recipe (each one different). Leave illustrations out only when the user asks for a photo-only page, and say so
 8. Assumptions and missing assets (become `{{placeholders}}`)
 9. SEO: index or noindex, plus title and meta description
 
@@ -125,7 +125,7 @@ Build in the order of your planned outline, hero first, then 404. For each secti
 Keep the template's motion system (`references/motion.md`): Lenis smooth scroll, the hero intro sequence, `.reveal` plus `data-stagger` on every content block, `data-reveal="text"` on section titles, `data-reveal="image"` on standalone images, `data-count` on numeric stats, and `data-words` on the statement. Use the motion tokens (`--ease-out`, 200/450/800/1200ms) for anything new. Animate only transforms, opacity, and clip-path. Never add bounce, scroll-jacking, custom cursors, or more than one hero sequence.
 
 ## B6. Illustrations
-For each illustration planned in A3, compose a new drawing from that section's content. The template's illustration slot is empty on purpose, and the examples in `iso.py` are vocabulary only.
+Illustrations are part of every build, not an extra. By default: the "How it works" step strip gets one drawing per step (the template's three `{{ISO: …}}` slots), offer cards (`.card-offer__media`) get one drawing each, and a system or structure section gets an illustration split. For each drawing planned in A3, compose it from that section's content. The slots are empty on purpose, and the examples in `iso.py` are vocabulary only.
 1. Write the brief: one sentence from the section's copy that the drawing must make obvious.
 2. Map nouns to solids and verbs to connectors, stacks, or containment, using the vocabulary table in `references/illustrations.md`. The section's subject is the one active object with the signal; planned or optional items are `ghost`.
 3. Copy labels from the section's steps or names, numbered to match the list beside it.
@@ -142,7 +142,7 @@ python3 <skill-dir>/scripts/iso.py iso-payouts.json > iso-payouts.svg
 Every interactive element has hover, pressed, focus-visible, and disabled states. Forms validate inline. Data areas get loading, empty, and error states. Mark the current nav item with `aria-current="page"`. No dead `href="#"` links. Specs are in `references/components.md` under States and Forms.
 
 ## B8. Verify
-1. `python3 <skill-dir>/scripts/lint.py <project-dir>`: fix every ERROR and review the WARNs. It fails a page with a rendered `iso.py` example or the same illustration twice.
+1. `python3 <skill-dir>/scripts/lint.py <project-dir>`: fix every ERROR and review the WARNs. It fails a page with a rendered `iso.py` example or the same illustration twice, and warns when a page has no illustration at all.
 2. `python3 <skill-dir>/scripts/lint.py --strict index.html`: catches leftover `{{placeholders}}`.
    Check that every `<img>` loads, that Unsplash photos use the returned `images.unsplash.com` URLs, that `credits.html` is linked from the footer, and that `review/` is gone.
 3. Compare the section sequence and hero against the template and any other site in the repo. If they match, recompose before polishing.
